@@ -1,6 +1,9 @@
 import java.io.BufferedReader;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Random;
+
 
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
@@ -15,21 +18,23 @@ public class API
 
 	public static void main(String[] args) 
 	{
-		System.out.println(sucheSong("Killer_Queen"));
+		System.out.println(sucheSong());
 	}
 
-	public static String sucheSong(String searchTerm)
+	public static String sucheSong()
 	{
-		String URL = "https://api.deezer.com/search/track/?q=" + searchTerm;
-		
-		String content = getUrl(URL);
-		
+		String content;
+		do
+		{
+			String URL = "https://api.deezer.com/track/" + randInt();
+			content = getUrl(URL);
+		}while(content.contains("error"));
 		return content;
 	}
 	
 	public static String getUrl(String URL)
 	{
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createMinimal();
 		HttpGet httpget = new HttpGet(URL);
 		
 		String urlContent = "";
@@ -68,5 +73,13 @@ public class API
 		}
 		
 		return urlContent;
+	}
+	
+	public static int randInt()
+	{
+		Random r = new Random();
+		int random = r.nextInt(100000000);
+		System.out.println(random);
+		return random;
 	}
 }
