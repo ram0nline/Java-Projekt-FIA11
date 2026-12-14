@@ -29,6 +29,11 @@ public class API
 			String URL = "https://api.deezer.com/track/" + randInt();
 			content = getUrl(URL);
 		}while(content.contains("error"));
+		//content = content.replace("{\"id\":", "");
+		int i2 = content.indexOf("\"title\":");
+		int i = content.lastIndexOf("\"title\":");
+		content = content.substring(i2, i);
+		//String[] array = content.split(":");
 		return content;
 	}
 	
