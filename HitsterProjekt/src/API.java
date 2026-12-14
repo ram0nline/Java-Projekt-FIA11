@@ -30,11 +30,20 @@ public class API
 			content = getUrl(URL);
 		}while(content.contains("error"));
 		//content = content.replace("{\"id\":", "");
-		int i2 = content.indexOf("\"title\":");
-		int i = content.lastIndexOf("\"title\":");
-		content = content.substring(i2, i);
-		//String[] array = content.split(":");
-		return content;
+		int i1 = content.indexOf("\"title\":");
+		int i2 = content.lastIndexOf("\"title\":");
+		content = content.substring(i1, i2);
+		//content = content.replaceAll("\"title\":\"", "");
+		content = content.replaceAll("\"", "");
+		int j = content.indexOf("\"");
+
+		String[] array = content.split(":");
+		array[1] = array[1].replaceAll(",title_short", "");
+		array[13] = array[13].replaceAll(",explicit_lyrics", "");
+		array[24] = array[24].replaceAll(",link", "");
+		
+		
+		return array[1] + " -- " + array[13] + " -- " + array[24];
 	}
 	
 	public static String getUrl(String URL)

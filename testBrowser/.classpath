@@ -6,16 +6,16 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/httpclient-osgi-4.5.14.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/httpclient-win-4.5.14.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/httpclient-cache-4.5.14.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/fluent-hc-4.5.14.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/httpmime-4.5.14.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/httpclient-4.5.14.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/httpcore-4.4.16.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/jna-4.5.2.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/jna-platform-4.5.2.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/commons-logging-1.2.jar"/>
-	<classpathentry kind="lib" path="C:/Users/WoelfelRamon/Downloads/lib/commons-codec-1.11.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/commons-codec-1.11.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/commons-logging-1.2.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/fluent-hc-4.5.14.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/httpclient-4.5.14.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/httpclient-cache-4.5.14.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/httpclient-osgi-4.5.14.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/httpclient-win-4.5.14.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/httpcore-4.4.16.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/httpmime-4.5.14.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/jna-4.5.2.jar"/>
+	<classpathentry kind="lib" path="C:/Users/User/OneDrive - Berufliches Schulzentrum für Wirtschaft und Datenverarbeitung/FIA11/Java2026/apache http client jars/jna-platform-4.5.2.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
