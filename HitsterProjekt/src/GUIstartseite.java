@@ -14,7 +14,9 @@ public class GUIstartseite extends JFrame
 	private JPanel contentPane;
 	private JButton bttnPlay;
 	private GUIgame game;
+	private GUItest test;
 	private Controller controller;
+	private JButton btnNewButton;
 
 	public GUIstartseite(Controller controller)
 	{
@@ -30,6 +32,7 @@ public class GUIstartseite extends JFrame
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		contentPane.add(getBttnPlay());
+		contentPane.add(getBtnNewButton());
 	}
 	private JButton getBttnPlay() {
 		if (bttnPlay == null) {
@@ -42,5 +45,17 @@ public class GUIstartseite extends JFrame
 			bttnPlay.setBounds(137, 95, 136, 38);
 		}
 		return bttnPlay;
+	}
+	private JButton getBtnNewButton() {
+		if (btnNewButton == null) {
+			btnNewButton = new JButton("test Gui");
+			btnNewButton.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					test = new GUItest();
+				}
+			});
+			btnNewButton.setBounds(150, 185, 89, 23);
+		}
+		return btnNewButton;
 	}
 }
