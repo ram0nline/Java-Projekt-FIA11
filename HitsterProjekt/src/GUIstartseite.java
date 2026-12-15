@@ -14,10 +14,11 @@ public class GUIstartseite extends JFrame
 	private JPanel contentPane;
 	private JButton bttnPlay;
 	private GUIgame game;
+	private Controller controller;
 
-	public GUIstartseite()
+	public GUIstartseite(Controller controller)
 	{
-
+		this.controller = controller;
 		initialize();
 		setVisible(true);
 	}
