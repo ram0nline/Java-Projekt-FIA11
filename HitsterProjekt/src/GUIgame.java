@@ -8,6 +8,8 @@ import javax.swing.JRadioButton;
 import javax.swing.JButton;
 import java.awt.Font;
 import javax.swing.SwingConstants;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class GUIgame extends JFrame
 {
@@ -30,6 +32,7 @@ public class GUIgame extends JFrame
 	private JRadioButton rb2010;
 	
 	private Controller controller;
+	private JRadioButton rb2020;
 
 	public GUIgame(Controller controller)
 	{
@@ -123,14 +126,18 @@ public class GUIgame extends JFrame
 	private JButton getBtnCheck() {
 		if (btnCheck == null) {
 			btnCheck = new JButton("Eingabe");
-			btnCheck.setBounds(433, 365, 109, 23);
+			btnCheck.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+				}
+			});
+			btnCheck.setBounds(584, 284, 109, 23);
 		}
 		return btnCheck;
 	}
 	private JPanel getPanel() {
 		if (panel == null) {
 			panel = new JPanel();
-			panel.setBounds(419, 92, 207, 194);
+			panel.setBounds(558, 109, 155, 164);
 			panel.setLayout(null);
 			panel.add(getRb1910());
 			panel.add(getRb1920());
@@ -143,6 +150,7 @@ public class GUIgame extends JFrame
 			panel.add(getRb1990());
 			panel.add(getRb2000());
 			panel.add(getRb2010());
+			panel.add(getRb2020());
 		}
 		return panel;
 	}
@@ -156,8 +164,15 @@ public class GUIgame extends JFrame
 	private JRadioButton getRb2010() {
 		if (rb2010 == null) {
 			rb2010 = new JRadioButton("2010er");
-			rb2010.setBounds(78, 111, 64, 23);
+			rb2010.setBounds(78, 111, 70, 23);
 		}
 		return rb2010;
+	}
+	private JRadioButton getRb2020() {
+		if (rb2020 == null) {
+			rb2020 = new JRadioButton("2020er");
+			rb2020.setBounds(78, 137, 70, 23);
+		}
+		return rb2020;
 	}
 }

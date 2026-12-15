@@ -1,7 +1,10 @@
 import java.io.BufferedReader;
-
+import java.util.Date;
+import java.util.Locale;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Random;
 
 
@@ -17,7 +20,7 @@ public class API
 {
 
 
-	public static String sucheSong()
+	public static Track sucheSong()
 	{
 		String content;
 		do
@@ -34,7 +37,7 @@ public class API
 		String[] array = content.split(":");
 		array[1] = array[1].replaceAll(",title_short", "");
 		
-		String track = array[1];
+		String title = array[1];
 		String release = null;
 		String artist = null;
 		
@@ -57,9 +60,19 @@ public class API
 				artist = artist.replaceAll(",link", "");
 			}
 		}
+		SimpleDateFormat formatter = new SimpleDateFormat("yyyy-mm-dd");
+		Date releaseDate;
+		Track track = new Track();
+		try {
+			releaseDate = formatter.parse(release);
+			track.setArtist(artist);
+			track.setTitle(title);
+			track.setDate(releaseDate);
+		} catch (ParseException e) {
+			e.printStackTrace();
+		}
 		
-		
-		return track + " -- " + release + " -- " + artist;
+		return track;
 	}
 	
 	public static String getUrl(String URL)

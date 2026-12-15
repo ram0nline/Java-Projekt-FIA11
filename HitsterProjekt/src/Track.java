@@ -9,11 +9,12 @@ public class Track
 	// Konstruktoren
 	public Track(String title, String artist, Date date)
 	{
-		super();
 		this.title = title;
 		this.artist = artist;
 		this.date = date;
 	}
+	public Track()
+	{}
 
 	// getter und setter
 	public String getTitle()
