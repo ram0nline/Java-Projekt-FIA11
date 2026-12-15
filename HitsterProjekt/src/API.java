@@ -29,21 +29,41 @@ public class API
 			String URL = "https://api.deezer.com/track/" + randInt();
 			content = getUrl(URL);
 		}while(content.contains("error"));
-		//content = content.replace("{\"id\":", "");
 		int i1 = content.indexOf("\"title\":");
 		int i2 = content.lastIndexOf("\"title\":");
 		content = content.substring(i1, i2);
-		//content = content.replaceAll("\"title\":\"", "");
 		content = content.replaceAll("\"", "");
 		int j = content.indexOf("\"");
 
 		String[] array = content.split(":");
 		array[1] = array[1].replaceAll(",title_short", "");
-		array[13] = array[13].replaceAll(",explicit_lyrics", "");
-		array[24] = array[24].replaceAll(",link", "");
+		
+		String track = array[1];
+		String release = null;
+		String artist = null;
+		
+		for(int i = 0;i < array.length;i++)
+		{
+			if(array[i].contains(",explicit_lyrics") == true)
+			{
+				release = array[i];
+				i = array.length;
+				release = release.replaceAll(",explicit_lyrics", "");
+			}
+		}
+		
+		for(int i = 0;i < array.length;i++)
+		{
+			if(array[i].contains("artist") == true)
+			{
+				artist = array[i-2];
+				i = array.length;
+				artist = artist.replaceAll(",link", "");
+			}
+		}
 		
 		
-		return array[1] + " -- " + array[13] + " -- " + array[24];
+		return track + " -- " + release + " -- " + artist;
 	}
 	
 	public static String getUrl(String URL)
