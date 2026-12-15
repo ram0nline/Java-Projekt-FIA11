@@ -1,8 +1,18 @@
 import java.awt.EventQueue;
-
+import javax.sound.sampled.*;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import java.lang.Object;
+import java.net.URI;
+import java.net.URL;
+import java.awt.Component;
+import java.awt.Container;
+import javax.swing.JComponent;
+
+
 
 public class GUItest extends JFrame
 {
@@ -20,9 +30,23 @@ public class GUItest extends JFrame
 			public void run()
 			{
 				try {
-					GUItest frame = new GUItest();
-					frame.setVisible(true);
-				} catch (Exception e) {
+						GUItest frame = new GUItest();
+						frame.setVisible(true);
+						URL url = new URI("http://translate.google.com/translate_tts?ie=UTF-8&tl=ja&q="+"block").toURL();
+					    Clip clip = AudioSystem.getClip();
+	
+					    AudioInputStream ais = AudioSystem.getAudioInputStream( url );
+					    clip.open(ais);
+					    clip.loop(Clip.LOOP_CONTINUOUSLY);
+					    SwingUtilities.invokeLater(new Runnable() {
+					    public void run() 
+					    {      
+					          JOptionPane.showMessageDialog(null, "Close to exit!");
+					    }
+					    });
+					
+				    }
+				    catch (Exception e) {
 					e.printStackTrace();
 				}
 			}
@@ -39,7 +63,8 @@ public class GUItest extends JFrame
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
-
+		
+		
 	}
 
 }
