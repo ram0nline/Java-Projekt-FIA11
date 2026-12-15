@@ -13,8 +13,6 @@ public class GUIstartseite extends JFrame
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JButton bttnPlay;
-	private GUIgame game;
-	private GUItest test;
 	private Controller controller;
 	private JButton btnNewButton;
 
@@ -39,7 +37,7 @@ public class GUIstartseite extends JFrame
 			bttnPlay = new JButton("Spiel starten");
 			bttnPlay.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					game = new GUIgame();
+					controller.startGame();
 				}
 			});
 			bttnPlay.setBounds(137, 95, 136, 38);
@@ -51,7 +49,7 @@ public class GUIstartseite extends JFrame
 			btnNewButton = new JButton("test Gui");
 			btnNewButton.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					test = new GUItest();
+					
 				}
 			});
 			btnNewButton.setBounds(150, 185, 89, 23);
