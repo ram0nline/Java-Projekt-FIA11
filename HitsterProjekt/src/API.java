@@ -16,10 +16,6 @@ import org.apache.http.impl.client.HttpClients;
 public class API 
 {
 
-	public static void main(String[] args) 
-	{
-		System.out.println(sucheSong());
-	}
 
 	public static String sucheSong()
 	{
