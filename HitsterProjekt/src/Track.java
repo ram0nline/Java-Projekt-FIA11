@@ -1,13 +1,13 @@
-import java.util.Date;
+import java.time.LocalDate;
 
 public class Track
 {
 	private String title;
 	private String artist;
-	private Date date;
+	private LocalDate date;
 
 	// Konstruktoren
-	public Track(String title, String artist, Date date)
+	public Track(String title, String artist, LocalDate date)
 	{
 		this.title = title;
 		this.artist = artist;
@@ -37,12 +37,12 @@ public class Track
 		this.artist = artist;
 	}
 
-	public Date getDate()
+	public LocalDate getDate()
 	{
 		return date;
 	}
 
-	public void setDate(Date date)
+	public void setDate(LocalDate date)
 	{
 		this.date = date;
 	}

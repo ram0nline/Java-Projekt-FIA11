@@ -1,5 +1,5 @@
 import java.io.BufferedReader;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.Locale;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -60,17 +60,8 @@ public class API
 				artist = artist.replaceAll(",link", "");
 			}
 		}
-		SimpleDateFormat formatter = new SimpleDateFormat("yyyy-mm-dd");
-		Date releaseDate;
-		Track track = new Track();
-		try {
-			releaseDate = formatter.parse(release);
-			track.setArtist(artist);
-			track.setTitle(title);
-			track.setDate(releaseDate);
-		} catch (ParseException e) {
-			e.printStackTrace();
-		}
+		LocalDate releaseDate = LocalDate.parse(release);
+		Track track = new Track(title, artist, releaseDate);
 		
 		return track;
 	}
