@@ -1,4 +1,9 @@
 import java.awt.EventQueue;
+import java.io.BufferedInputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 import javax.sound.sampled.*;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
@@ -11,6 +16,9 @@ import java.net.URL;
 import java.awt.Component;
 import java.awt.Container;
 import javax.swing.JComponent;
+import javax.swing.JSlider;
+import javax.swing.JScrollBar;
+import javax.swing.JProgressBar;
 
 
 
@@ -32,21 +40,32 @@ public class GUItest extends JFrame
 				try {
 						GUItest frame = new GUItest();
 						frame.setVisible(true);
-						URL url = new URI("http://translate.google.com/translate_tts?ie=UTF-8&tl=ja&q="+"block").toURL();
-					    Clip clip = AudioSystem.getClip();
-	
-					    AudioInputStream ais = AudioSystem.getAudioInputStream( url );
-					    clip.open(ais);
-					    clip.loop(Clip.LOOP_CONTINUOUSLY);
-					    SwingUtilities.invokeLater(new Runnable() {
-					    public void run() 
-					    {      
-					          JOptionPane.showMessageDialog(null, "Close to exit!");
+						URI fileURL = new URI("https://www.deezer.com/track/3135556/%22");
+				        String saveDir = "H://meow.mp3";
+						
+					    try (BufferedInputStream in = new BufferedInputStream(fileURL.toURL().openStream());
+					    FileOutputStream fileOutputStream = new FileOutputStream(saveDir)) {
+					          byte dataBuffer[] = new byte[1024];
+					          int bytesRead;
+					          while ((bytesRead = in.read(dataBuffer, 0, 1024)) != -1)
+					          {
+					        	  fileOutputStream.write(dataBuffer, 0, bytesRead);
+					          }
+					          System.out.println("Downloaded file to: " + saveDir);
+					        } 
+					    catch (IOException e) 
+					    {
+					        e.printStackTrace();
 					    }
-					    });
-					
-				    }
-				    catch (Exception e) {
+					    finally
+					    {
+					    	
+					    }
+					    
+				}
+				
+				catch(Exception e)
+				{
 					e.printStackTrace();
 				}
 			}
@@ -58,13 +77,16 @@ public class GUItest extends JFrame
 	 */
 	public GUItest()
 	{
+		
+		
+		initialize();
+	}
+	private void initialize() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
-		
-		
+		contentPane.setLayout(null);
 	}
-
 }
