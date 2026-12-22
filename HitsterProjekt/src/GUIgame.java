@@ -20,18 +20,25 @@ public class GUIgame extends JFrame
 	private JPanel contentPane;
 	private JLabel lblTitle;
 	private JButton btnCheck;
-	
+
 	private Controller controller;
 	private JComboBox cbDecade;
 	private JButton btnNew;
+	private User user;
+	private JLabel lblPunkte;
+	private JButton btnSpeichern;
 
-	public GUIgame(Controller controller)
+	public GUIgame(Controller controller, User user)
 	{
+		this.user = user;
 		this.controller = controller;
 		initialize();
 		setVisible(true);
+		getLblPunkte().setText("Punktestand: " + user.getPunkte());
 	}
-	private void initialize() {
+
+	private void initialize()
+	{
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 740, 286);
 		contentPane = new JPanel();
@@ -42,8 +49,12 @@ public class GUIgame extends JFrame
 		contentPane.add(getBtnCheck());
 		contentPane.add(getCbDecade());
 		contentPane.add(getBtnNew());
+		contentPane.add(getLblPunkte());
+		contentPane.add(getBtnSpeichern());
 	}
-	protected JLabel getLblTitle() {
+
+	protected JLabel getLblTitle()
+	{
 		if (lblTitle == null) {
 			lblTitle = new JLabel("Track Title: ");
 			lblTitle.setVerticalAlignment(SwingConstants.TOP);
@@ -52,11 +63,15 @@ public class GUIgame extends JFrame
 		}
 		return lblTitle;
 	}
-	private JButton getBtnCheck() {
+
+	protected JButton getBtnCheck()
+	{
 		if (btnCheck == null) {
 			btnCheck = new JButton("Eingabe");
-			btnCheck.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
+			btnCheck.addActionListener(new ActionListener()
+			{
+				public void actionPerformed(ActionEvent e)
+				{
 					controller.testeAntwort(cbDecade.getSelectedItem().toString());
 				}
 			});
@@ -64,24 +79,58 @@ public class GUIgame extends JFrame
 		}
 		return btnCheck;
 	}
-	protected JComboBox getCbDecade() {
+
+	protected JComboBox getCbDecade()
+	{
 		if (cbDecade == null) {
 			cbDecade = new JComboBox();
-			cbDecade.setModel(new DefaultComboBoxModel(new String[] {"1910", "1920", "1930", "1940", "1950", "1960", "1970", "1980", "1990", "2000", "2010", "2020"}));
+			cbDecade.setModel(new DefaultComboBoxModel(new String[] { "1910", "1920", "1930", "1940", "1950", "1960",
+					"1970", "1980", "1990", "2000", "2010", "2020" }));
 			cbDecade.setBounds(426, 141, 267, 23);
 		}
 		return cbDecade;
 	}
-	private JButton getBtnNew() {
+
+	private JButton getBtnNew()
+	{
 		if (btnNew == null) {
 			btnNew = new JButton("Neuer Song");
-			btnNew.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					controller.neuesSpiel();
+			btnNew.addActionListener(new ActionListener()
+			{
+				public void actionPerformed(ActionEvent e)
+				{
+					controller.neuesSpiel(user);
+					btnCheck.setEnabled(true);
 				}
 			});
 			btnNew.setBounds(584, 209, 109, 23);
 		}
 		return btnNew;
+	}
+
+	protected JLabel getLblPunkte()
+	{
+		if (lblPunkte == null) {
+			lblPunkte = new JLabel("Punktestand: ");
+			lblPunkte.setBounds(10, 72, 109, 14);
+		}
+		return lblPunkte;
+	}
+
+	private JButton getBtnSpeichern()
+	{
+		if (btnSpeichern == null) {
+			btnSpeichern = new JButton("Beenden & Speichern");
+			btnSpeichern.addActionListener(new ActionListener()
+			{
+				public void actionPerformed(ActionEvent e)
+				{
+					
+					controller.speichern();
+				}
+			});
+			btnSpeichern.setBounds(10, 209, 135, 23);
+		}
+		return btnSpeichern;
 	}
 }
