@@ -1,24 +1,9 @@
 import java.awt.EventQueue;
-import java.io.BufferedInputStream;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-
-import javax.sound.sampled.*;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
-import javax.swing.border.EmptyBorder;
-import java.lang.Object;
+import java.io.*;
 import java.net.URI;
-import java.net.URL;
-import java.awt.Component;
-import java.awt.Container;
-import javax.swing.JComponent;
-import javax.swing.JSlider;
-import javax.swing.JScrollBar;
-import javax.swing.JProgressBar;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
 
 
 //test
@@ -28,57 +13,19 @@ public class GUItest extends JFrame
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 
-	/**
-	 * Launch the application.
-	 */
+
 	public static void main(String[] args)
 	{
 		EventQueue.invokeLater(new Runnable()
 		{
 			public void run()
 			{
-				try {
-						GUItest frame = new GUItest();
-						frame.setVisible(true);
-						URI fileURL = new URI("https://www.deezer.com/track/3135556/%22");
-				        String saveDir = "H://meow.mp3";
-						
-					    try (BufferedInputStream in = new BufferedInputStream(fileURL.toURL().openStream());
-					    FileOutputStream fileOutputStream = new FileOutputStream(saveDir)) {
-					          byte dataBuffer[] = new byte[1024];
-					          int bytesRead;
-					          while ((bytesRead = in.read(dataBuffer, 0, 1024)) != -1)
-					          {
-					        	  fileOutputStream.write(dataBuffer, 0, bytesRead);
-					          }
-					          System.out.println("Downloaded file to: " + saveDir);
-					        } 
-					    catch (IOException e) 
-					    {
-					        e.printStackTrace();
-					    }
-					    finally
-					    {
-					    	
-					    }
-					    
-				}
-				
-				catch(Exception e)
-				{
-					e.printStackTrace();
-				}
+				APItest.sucheSong();
 			}
 		});
 	}
-
-	/**
-	 * Create the frame.
-	 */
-	public GUItest()
-	{
-		
-		
+ GUItest()
+	{		
 		initialize();
 	}
 	private void initialize() {
@@ -89,4 +36,40 @@ public class GUItest extends JFrame
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 	}
+	private void alterCode()
+	{
+		try {
+			GUItest frame = new GUItest();
+			frame.setVisible(true);
+			URI fileURL = new URI("https://cdnt-preview.dzcdn.net/api/1/1/6/a/2/0/6a2c0a5670afe821e08fc5154909534a.mp3?hdnea=exp=1797928395~acl=/api/1/1/6/a/2/0/6a2c0a5670afe821e08fc5154909534a.mp3*~data=user_id=0,application_id=42~hmac=8211b0da6c8306820c29846944254fcb34094facf55061c1d2fe3c450b0a47b2");
+	        String saveDir = "H://test.mp3";
+			
+		    try (BufferedInputStream in = new BufferedInputStream(fileURL.toURL().openStream());
+		    FileOutputStream fileOutputStream = new FileOutputStream(saveDir)) {
+		          byte dataBuffer[] = new byte[1024];
+		          int bytesRead;
+		          while ((bytesRead = in.read(dataBuffer, 0, 1024)) != -1)
+		          {
+		        	  fileOutputStream.write(dataBuffer, 0, bytesRead);
+		          }
+		          System.out.println("Downloaded file to: " + saveDir);
+		        } 
+		    catch (IOException e) 
+		    {
+		        e.printStackTrace();
+		    }
+		    finally
+		    {
+		    	
+		    }
+		    
+	}
+
+	catch(Exception e)
+	{
+		e.printStackTrace();
+	}
+	}
+
 }
+

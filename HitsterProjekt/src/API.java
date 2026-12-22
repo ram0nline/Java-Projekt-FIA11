@@ -32,7 +32,7 @@ public class API
 		int i2 = content.lastIndexOf("\"title\":");
 		content = content.substring(i1, i2);
 		content = content.replaceAll("\"", "");
-		int j = content.indexOf("\"");
+		//int j = content.indexOf("\"");
 
 		String[] array = content.split(":");
 		array[1] = array[1].replaceAll(",title_short", "");

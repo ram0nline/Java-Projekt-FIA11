@@ -5,6 +5,8 @@ public class Track
 	private String title;
 	private String artist;
 	private LocalDate date;
+	private String cover;
+	private String preview;
 
 	// Konstruktoren
 	public Track(String title, String artist, LocalDate date)
@@ -12,6 +14,15 @@ public class Track
 		this.title = title;
 		this.artist = artist;
 		this.date = date;
+	}
+	
+	public Track(String title, String artist, LocalDate date, String cover, String preview)
+	{
+		this.title = title;
+		this.artist = artist;
+		this.date = date;
+		this.cover = cover;
+		this.preview = preview;
 	}
 	public Track()
 	{}
