@@ -36,7 +36,7 @@ public class GUItest extends JFrame
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 	}
-	private void alterCode()
+	private void oldCode()
 	{
 		try {
 			GUItest frame = new GUItest();

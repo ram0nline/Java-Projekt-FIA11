@@ -1,6 +1,12 @@
 import java.io.*;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.time.LocalDate;
 import java.util.Random;
+
+
+
 
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
@@ -14,56 +20,23 @@ public class APItest
 {
 	public static void sucheSong()
 	{
-		String content, title, release, artist, cover, preview;
+		String content = "error";
+		String title, release, artist, cover, preview;
 		LocalDate releaseDate;
-		int i1, i2;
+		URI uri;
+		URL url;
 		
 		do	//solange kein Error und available in Deutschland und preview available
 		{
-			String URL = "https://api.deezer.com/track/" + randInt();
-			content = getUrl(URL);
-		}while(content.contains("error") && !content.contains("DE") && content.contains("preview\":\"\"") && content.length() == 65);
+			try {
+				uri = new URI("https://api.deezer.com/track/" + randInt());
+				content = uri.toString();
+			} catch (URISyntaxException e) {
+				e.printStackTrace();
+			}
+		}while(content.contains("error") && !content.contains("DE") && content.contains("preview\":\"\""));
 
-		System.out.println(content.length());
-		content = content.replaceAll("\"", "");
 		
-		System.out.println(content.length());
-		System.out.println(content.substring(0,300));
-		
-		//Titel aus String finden
-		i1 = content.indexOf(",title:") + 7;		//nicht möglich mit last index of, da mehrfachnennung
-		i2 = content.indexOf(",title_");
-		System.out.println("title:" + i1 + " " + i2);
-		//title = content.substring(i1,i2);
-		
-		//Release aus String finden
-		i1 = content.indexOf(",release_date:") + 14;		//nicht möglich mit last index of, da mehrfachnennung
-		i2 = content.indexOf(",explicit");
-		System.out.println("date" + i1 + " " + i2);
-		//release = content.substring(i1,i2);
-		//releaseDate = LocalDate.parse(release);
-		
-		//artist aus String finden
-		i1 = content.lastIndexOf(",name:");		//letzte nennung von name ist die artist yaay, aber kein eindeutiges ende
-		i2 = content.substring(i1,content.length()).indexOf(",link:");
-		//artist = content.substring(i1,i2);
-		
-		//cover aus string finden
-		i1 = content.lastIndexOf(",cover_medium:");
-		i2 = content.indexOf(",cover_big");
-		System.out.println("cover" + i1 + " " + i2);
-		//cover = content.substring(i1,i2);
-		
-		//preview aus string finden
-		i1 = content.indexOf(",preview:") + 9;
-		i2 = content.indexOf(",bpm:");
-		System.out.println("preview" + i1 + " " + i2);
-		//preview = content.substring(i1, i2);
-		
-		/*Track track = new Track(title, artist, releaseDate, cover, preview);
-		System.out.println(track);
-		System.out.println(cover);
-		System.out.println(preview);*/
 	}
 	
 	public static int randInt()
@@ -115,6 +88,60 @@ public class APItest
 		}
 		
 		return urlContent;
+	}
+	
+	public static void sucheSongAlt()
+	{
+		String content, title, release, artist, cover, preview;
+		LocalDate releaseDate;
+		int i1, i2;
+		
+		do	//solange kein Error und available in Deutschland und preview available
+		{
+			String URL = "https://api.deezer.com/track/" + randInt();
+			content = getUrl(URL);
+		}while(content.contains("error") && !content.contains("DE") && content.contains("preview\":\"\""));
+
+		System.out.println(content.length());
+		content = content.replaceAll("\"", "");
+		
+		System.out.println(content.length());
+		System.out.println(content.substring(0,300));
+		
+		//Titel aus String finden
+		i1 = content.indexOf(",title:") + 7;		//nicht möglich mit last index of, da mehrfachnennung
+		i2 = content.indexOf(",title_");
+		System.out.println("title:" + i1 + " " + i2);
+		//title = content.substring(i1,i2);
+		
+		//Release aus String finden
+		i1 = content.indexOf(",release_date:") + 14;		//nicht möglich mit last index of, da mehrfachnennung
+		i2 = content.indexOf(",explicit");
+		System.out.println("date" + i1 + " " + i2);
+		//release = content.substring(i1,i2);
+		//releaseDate = LocalDate.parse(release);
+		
+		//artist aus String finden
+		i1 = content.lastIndexOf(",name:");		//letzte nennung von name ist die artist yaay, aber kein eindeutiges ende
+		i2 = content.substring(i1,content.length()).indexOf(",link:");
+		//artist = content.substring(i1,i2);
+		
+		//cover aus string finden
+		i1 = content.lastIndexOf(",cover_medium:");
+		i2 = content.indexOf(",cover_big");
+		System.out.println("cover" + i1 + " " + i2);
+		//cover = content.substring(i1,i2);
+		
+		//preview aus string finden
+		i1 = content.indexOf(",preview:") + 9;
+		i2 = content.indexOf(",bpm:");
+		System.out.println("preview" + i1 + " " + i2);
+		//preview = content.substring(i1, i2);
+		
+		/*Track track = new Track(title, artist, releaseDate, cover, preview);
+		System.out.println(track);
+		System.out.println(cover);
+		System.out.println(preview);*/
 	}
 	
 }

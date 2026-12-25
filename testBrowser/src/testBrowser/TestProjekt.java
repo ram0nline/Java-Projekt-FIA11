@@ -12,14 +12,31 @@ import org.apache.http.client.ResponseHandler;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
+
+import com.google.gson.*;
+
 public class TestProjekt 
 {
 
 	public static void main(String[] args) 
 	{
-		sucheSerien("Friends");	
+		
 	}
-	
+	public static void testGson()
+	{
+		// JSON string
+        String jsonString = "{\"name\":\"John\",\"age\":30,\"isStudent\":false,\"hobbies\":[\"reading\",\"swimming\"]}";
+ 
+        // Create a Gson instance
+        Gson gson = new Gson();
+
+         Convert the string to a JsonObject
+        JsonObject obj = gson.fromJson(jsonString, JsonObject.class);
+        
+        
+
+        
+	}
 	public static String sucheSerien(String searchTerm) 
 	{
 		String URL = "http://api.tvmaze.com/search/shows?q=" + searchTerm;
