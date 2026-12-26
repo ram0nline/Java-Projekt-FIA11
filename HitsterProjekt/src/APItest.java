@@ -5,7 +5,8 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.util.Random;
 
-
+import org.json.simple.JSONObject;
+import org.json.simple.JSONValue;
 
 
 import org.apache.http.HttpEntity;
@@ -16,6 +17,9 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 
+import org.json.simple.JSONObject;
+import org.json.simple.JSONValue;
+
 public class APItest
 {
 	public static void sucheSong()
@@ -23,26 +27,34 @@ public class APItest
 		String content = "error";
 		String title, release, artist, cover, preview;
 		LocalDate releaseDate;
-		URI uri;
-		URL url;
+		Object objContent;
+		JSONObject jsonContent;
+		Track track;
 		
-		do	//solange kein Error und available in Deutschland und preview available
+		do	//available in Deutschland und preview available (preview nicht empty/blank?)
 		{
-			try {
-				uri = new URI("https://api.deezer.com/track/" + randInt());
-				content = uri.toString();
-			} catch (URISyntaxException e) {
-				e.printStackTrace();
-			}
-		}while(content.contains("error") && !content.contains("DE") && content.contains("preview\":\"\""));
-
+			String URL = "https://api.deezer.com/track/" + randInt();
+			content = getUrl(URL);
+			objContent = JSONValue.parse(content);
+			jsonContent = (JSONObject) objContent;
+			
 		
+		title = (String) jsonContent.get("title_short");
+		release = (String) jsonContent.get("release_date");
+		preview = (String) jsonContent.get("preview");
+
+		releaseDate = LocalDate.parse(release);
+		track = new Track(title, releaseDate, preview);
+		
+		}while(!content.contains("DE") && preview.isEmpty());
+		
+    	System.out.println(track);
 	}
 	
 	public static int randInt()
 	{
 		Random r = new Random();
-		int random = r.nextInt(100000000);
+		int random = r.nextInt(1000000, 10000000);	//mögliche Deezer-IDs
 		System.out.println(random);
 		return random;
 	}

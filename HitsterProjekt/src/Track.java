@@ -16,12 +16,10 @@ public class Track
 		this.date = date;
 	}
 	
-	public Track(String title, String artist, LocalDate date, String cover, String preview)
+	public Track(String title,  LocalDate date, String preview)
 	{
 		this.title = title;
-		this.artist = artist;
 		this.date = date;
-		this.cover = cover;
 		this.preview = preview;
 	}
 	public Track()
@@ -62,6 +60,6 @@ public class Track
 	@Override
 	public String toString()
 	{
-		return "Track: " + title + " Artist: " + artist + " Date: " + date;
+		return "Track: " + title + " Artist: " + artist + " Date: " + date + " Preview Link: " + preview;
 	}
 }
